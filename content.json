@@ -1,0 +1,121 @@
+{
+  "rules": {
+    "start_money": 5,
+    "start_gangsters": 1,
+    "start_orders": 1,
+    "market_size": 4,
+    "gangster_income": 1,
+    "hire_cost": 3,
+    "draw_cost": 2,
+    "launder_amount": 5,
+    "chips_per_launder": 1,
+    "laundered_target": 30,
+    "max_rounds": 30,
+    "score_weights": {
+      "laundered": 1,
+      "influence": 1
+    }
+  },
+  "flow": [
+    "action",
+    "refill_market"
+  ],
+  "phases": {
+    "action": {
+      "repeat": 1,
+      "actions": [
+        "collect",
+        "hire",
+        "buy",
+        "launder",
+        "draw_influence",
+        "order",
+        "chip_order",
+        "pass"
+      ]
+    },
+    "refill_market": {
+      "auto": "refill_market"
+    }
+  },
+  "cards": {
+    "business": [
+      {
+        "name": "Newsstand",
+        "price": 4,
+        "income": 1,
+        "count": 4
+      },
+      {
+        "name": "Bar",
+        "price": 6,
+        "income": 2,
+        "count": 4
+      },
+      {
+        "name": "Casino",
+        "price": 8,
+        "income": 3,
+        "count": 4
+      },
+      {
+        "name": "Docks",
+        "price": 10,
+        "income": 4,
+        "count": 4
+      },
+      {
+        "name": "Bank",
+        "price": 12,
+        "income": 5,
+        "count": 4
+      }
+    ],
+    "influence": [
+      {
+        "name": "Informant",
+        "points": 1,
+        "count": 9
+      },
+      {
+        "name": "Judge",
+        "points": 2,
+        "count": 6
+      },
+      {
+        "name": "Mayor",
+        "points": 3,
+        "count": 3
+      }
+    ],
+    "order": [
+      {
+        "name": "Extortion",
+        "count": 6,
+        "target": "other",
+        "effect": {
+          "type": "steal",
+          "per_gangster": 2
+        }
+      },
+      {
+        "name": "Heist",
+        "count": 4,
+        "target": "none",
+        "effect": {
+          "type": "gain_money",
+          "amount": 4
+        }
+      },
+      {
+        "name": "Hit",
+        "count": 2,
+        "target": "other",
+        "effect": {
+          "type": "lose_gangsters",
+          "amount": 1
+        }
+      }
+    ]
+  }
+}

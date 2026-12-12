@@ -1,0 +1,112 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gangster Empire – Operator</title>
+<style>
+:root{color-scheme:light dark}
+body{font:14px system-ui,sans-serif;margin:0 auto;padding:12px;max-width:1100px}
+table{border-collapse:collapse;margin:6px 0}th,td{border:1px solid #8886;padding:3px 8px;text-align:left}
+tr.cur td{background:#fc03}
+button{margin:2px;padding:4px 10px;cursor:pointer}
+nav button.on{font-weight:700}
+.acts button{font-size:14px}
+#log{max-height:240px;overflow:auto;border:1px solid #8886;padding:6px;font-family:monospace}
+.kv{display:inline-block;margin:3px 12px 3px 0}
+.muted{opacity:.7}
+input{max-width:28em}
+</style>
+<nav><button id="tg" class="on" onclick="tab('game')">Game</button><button id="tc" onclick="tab('content')">Content</button></nav>
+
+<section id="game">
+  <div id="setup" hidden>
+    <h3>New live game</h3>
+    <p>Player names (3–5), comma separated:</p>
+    <input id="names" value="Don, Vito, Sonny" size="40">
+    <button onclick="newGame()">Start</button>
+    <p class="muted">You will be asked which physical cards were dealt (market, starting orders).</p>
+  </div>
+  <div id="play" hidden>
+    <p id="status"></p>
+    <div id="acts" class="acts"></div>
+    <div id="table"></div>
+    <p><b>Market:</b> <span id="market"></span></p>
+    <p><b>Unseen cards:</b> <span id="decks"></span></p>
+    <button onclick="undo()">Undo last turn</button>
+    <button onclick="if(confirm('Discard this game?'))show({has_game:false})">New game…</button>
+    <h4>Log</h4><div id="log"></div>
+  </div>
+</section>
+
+<section id="content" hidden>
+  <p class="muted">Edits apply to the next new game. Empty cells are removed. Effect = JSON, e.g. {"type":"steal","per_gangster":2}</p>
+  <div id="cfg"></div>
+  <p><button onclick="saveContent()"><b>Save content</b></button></p>
+</section>
+
+<dialog id="dlg"><form method="dialog">
+  <p id="dlgTitle"></p><select id="dlgSel"></select>
+  <p><button value="ok">OK</button><button value="cancel">Cancel</button></p>
+</form></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const api=(p,b)=>fetch('/api/'+p,b===undefined?{}:{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
+const txt=v=>Array.isArray(v)?v.join(', '):v;
+
+function tab(t){for(const x of['game','content']){$('#'+x).hidden=x!==t;$('#t'+x[0]).className=x===t?'on':''}if(t==='content')loadContent()}
+
+function ask(deck,options){return new Promise((res,rej)=>{
+  $('#dlgTitle').textContent=`Which card was drawn from the ${deck} deck?`;
+  $('#dlgSel').replaceChildren(...options.map(o=>el('option',{textContent:o})));
+  const d=$('#dlg');d.returnValue='';d.onclose=()=>d.returnValue==='ok'?res($('#dlgSel').value):rej();d.showModal()})}
+
+async function send(path,body){body.draws=[];
+  try{for(;;){const r=await api(path,body);
+    if(r.need){body.draws.push(await ask(r.need,r.options));continue}
+    if(r.error)return alert(r.error);
+    return show(r)}}catch{}}
+
+const newGame=()=>send('new',{names:$('#names').value.split(',')});
+const act=id=>send('act',{action:id});
+const undo=()=>send('undo',{});
+
+function show(r){
+  $('#setup').hidden=r.has_game;$('#play').hidden=!r.has_game;if(!r.has_game)return;
+  const s=r.snapshot;
+  $('#status').innerHTML=s.done?`<b>Game over.</b> Returns: ${s.returns.map((v,i)=>s.players[i].name+' '+v.toFixed(2)).join(', ')}`
+    :`<b>Round ${s.round}</b> · <b>${s.players[s.current].name}</b> to act · phase: ${s.phase}`;
+  $('#acts').replaceChildren(...(s.legal||[]).map(a=>el('button',{textContent:a.label,onclick:()=>act(a.id)})));
+  $('#table').replaceChildren(el('table',{},
+    el('tr',{},...s.columns.map(c=>el('th',{textContent:c}))),
+    ...s.players.map((p,i)=>el('tr',{className:i===s.current?'cur':''},...s.columns.map(c=>el('td',{textContent:txt(p[c])}))))));
+  $('#market').textContent=s.market.map(c=>c||'—').join(' | ');
+  $('#decks').textContent=Object.entries(s.decks).map(([d,v])=>`${d}: `+(Object.entries(v).map(([n,c])=>`${n}×${c}`).join(', ')||'empty')).join('  ·  ');
+  const log=$('#log');log.replaceChildren(...r.log.map(l=>el('div',{textContent:l})));log.scrollTop=log.scrollHeight;
+}
+
+// ---- content editor ----
+let C;
+const parse=v=>{try{return JSON.parse(v)}catch{return v}},show_=v=>typeof v==='string'?v:JSON.stringify(v);
+const cell=(o,k)=>{const v=show_(o[k]??'');return el('input',{value:v,size:Math.max(5,v.length),onchange:e=>{o[k]=parse(e.target.value)}})};
+async function loadContent(){C=await api('content');renderContent()}
+function renderContent(){
+  const root=$('#cfg');root.replaceChildren(el('h3',{textContent:'Rules'}),
+    el('div',{},...Object.keys(C.rules).map(k=>el('label',{className:'kv'},k+' ',cell(C.rules,k)))));
+  for(const[deck,cards]of Object.entries(C.cards)){
+    const keys=[...new Set(cards.flatMap(Object.keys))];
+    const t=el('table',{},el('tr',{},...keys.map(k=>el('th',{textContent:k})),el('th')));
+    cards.forEach((c,i)=>t.append(el('tr',{},...keys.map(k=>el('td',{},cell(c,k))),
+      el('td',{},el('button',{textContent:'✕',onclick:()=>{cards.splice(i,1);renderContent()}})))));
+    root.append(el('h3',{textContent:'Cards: '+deck}),t,
+      el('button',{textContent:'+ card',onclick:()=>{cards.push({name:'New card',count:1});renderContent()}}),
+      el('button',{textContent:'+ field',onclick:()=>{const k=prompt('Field name');if(k&&cards.length){cards[0][k]??='';renderContent()}}}));
+  }
+  for(const k of['flow','phases'])root.append(el('h3',{textContent:k==='flow'?'Turn flow (phase order)':'Phases'}),
+    el('textarea',{rows:k==='flow'?2:9,cols:90,value:JSON.stringify(C[k],null,1),onchange:e=>{try{C[k]=JSON.parse(e.target.value)}catch(x){alert(x)}}}));
+}
+async function saveContent(){
+  for(const cards of Object.values(C.cards))for(const c of cards)for(const k in c)if(c[k]==='')delete c[k];
+  const r=await api('content',C);alert(r.error||'Saved');loadContent()}
+
+api('state').then(show);
+</script>

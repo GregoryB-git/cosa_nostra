@@ -1,0 +1,2701 @@
+{
+ "meta": {
+  "game": "La Cosa Nostra",
+  "currency": "USD",
+  "players": [
+   3,
+   5
+  ],
+  "starting_gangsters_per_player": 3,
+  "gangsters_per_family": 6,
+  "sum_of_counts": {
+   "action": 51,
+   "job": 41,
+   "influence": 33,
+   "business": 9,
+   "gangster": 30,
+   "boss": 5,
+   "monopoly": 3
+  },
+  "official_totals": {
+   "gangster": 30,
+   "business": 34,
+   "action": 90,
+   "influence": 33,
+   "boss": 5,
+   "monopoly": 3
+  },
+  "gaps": [
+   "business: count is null for the 8 non-special types (34 total, 9 special known, 25 unassigned); company/businessman kind is inferred",
+   "gangster: individual cards and strength are not given; one entry per family with count 6",
+   "job: min_die for level 2 not given (null); titles are truncated as in the source table",
+   "action: sum of listed action cards (51) + jobs (41) = 92, official total is 90",
+   "effect.type values are descriptive and still need @effect implementations in rules.py"
+  ]
+ },
+ "cards": [
+  {
+   "id": "action.gesch_ftsmann_verpr_geln",
+   "deck": "action",
+   "kind": "attack",
+   "name": "Geschäftsmann verprügeln",
+   "count": 3,
+   "count_by_round": [
+    2,
+    1,
+    0,
+    0
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "business",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "deactivate",
+    "target_kind": "businessman"
+   },
+   "text": "Deactivate an opponent's businessman."
+  },
+  {
+   "id": "action.sachbesch_digung",
+   "deck": "action",
+   "kind": "attack",
+   "name": "Sachbeschädigung",
+   "count": 2,
+   "count_by_round": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "player",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "cash_to_bank",
+    "options": [
+     5000,
+     2000
+    ]
+   },
+   "text": "Opponent returns $5000 or $2000 of their cash to the bank."
+  },
+  {
+   "id": "action.diebstahl",
+   "deck": "action",
+   "kind": "attack",
+   "name": "Diebstahl",
+   "count": 7,
+   "count_by_round": [
+    2,
+    2,
+    1,
+    2
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "player",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "steal_cash",
+    "amount": null
+   },
+   "text": "Take cash from another player; the amount varies by card."
+  },
+  {
+   "id": "action.vandalismus",
+   "deck": "action",
+   "kind": "attack",
+   "name": "Vandalismus",
+   "count": 2,
+   "count_by_round": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "business",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "deactivate",
+    "target_kind": "company"
+   },
+   "text": "Deactivate an opponent's company."
+  },
+  {
+   "id": "action.unschlagbares_angebot",
+   "deck": "action",
+   "kind": "special",
+   "name": "Unschlagbares Angebot",
+   "count": 2,
+   "count_by_round": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "self",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "buy_from_market",
+    "options": [
+     {
+      "discount": "half"
+     },
+     {
+      "discount": 1000
+     }
+    ]
+   },
+   "text": "Immediately buy a Business card from the market at half price or $1000 below its price."
+  },
+  {
+   "id": "action.beziehungen",
+   "deck": "action",
+   "kind": "special",
+   "name": "Beziehungen",
+   "count": 2,
+   "count_by_round": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "self",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "buy_from_deck",
+    "options": [
+     {
+      "discount": 2000
+     },
+     {
+      "discount": 0
+     }
+    ]
+   },
+   "text": "Search the Business deck and buy any card for $2000 below its regular price or at its regular price."
+  },
+  {
+   "id": "action.geldw_sche",
+   "deck": "action",
+   "kind": "special",
+   "name": "Geldwäsche",
+   "count": 4,
+   "count_by_round": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "self",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "launder",
+    "options": [
+     15000,
+     8000
+    ]
+   },
+   "text": "Secure up to $15000 or $8000 of your cash for the end-game payout."
+  },
+  {
+   "id": "action.geburtstagsfeier",
+   "deck": "action",
+   "kind": "special",
+   "name": "Geburtstagsfeier",
+   "count": 1,
+   "count_by_round": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "collect_from_each",
+    "options": [
+     3000,
+     1000
+    ]
+   },
+   "text": "Each opponent gives you $3000 or $1000."
+  },
+  {
+   "id": "action.brandstiftung",
+   "deck": "action",
+   "kind": "attack",
+   "name": "Brandstiftung",
+   "count": 2,
+   "count_by_round": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "business",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "destroy_or_deactivate",
+    "target_kind": "company"
+   },
+   "text": "Destroy or deactivate an opponent's company."
+  },
+  {
+   "id": "action.gesch_ftsmann_umlegen",
+   "deck": "action",
+   "kind": "attack",
+   "name": "Geschäftsmann umlegen",
+   "count": 4,
+   "count_by_round": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "business",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "kill_or_deactivate",
+    "target_kind": "businessman"
+   },
+   "text": "Kill or deactivate an opponent's businessman."
+  },
+  {
+   "id": "action.attentat",
+   "deck": "action",
+   "kind": "attack",
+   "name": "Attentat",
+   "count": 5,
+   "count_by_round": [
+    0,
+    0,
+    3,
+    2
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "gangster",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "kill",
+    "target_kind": "gangster",
+    "successes_required": 2
+   },
+   "text": "Kill an opponent's Gangster. Requires two successful dice against the target's strength."
+  },
+  {
+   "id": "action.abwerben",
+   "deck": "action",
+   "kind": "attack",
+   "name": "Abwerben",
+   "count": 6,
+   "count_by_round": [
+    0,
+    2,
+    2,
+    2
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "business",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "take_card",
+    "target_kind": "businessman",
+    "successes_required": 2,
+    "return_markers": true
+   },
+   "text": "Take an opponent's businessman. Requires two successful dice; deal markers on that card return to their owners."
+  },
+  {
+   "id": "action.raub",
+   "deck": "action",
+   "kind": "reaction",
+   "name": "Raub",
+   "count": 3,
+   "count_by_round": [
+    0,
+    0,
+    2,
+    1
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "reaction",
+   "target": "player",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "take_job_reward",
+    "options": [
+     "full",
+     "half_rounded_down"
+    ]
+   },
+   "text": "When an opponent successfully completes a Job, take the entire reward or half the reward, rounded down."
+  },
+  {
+   "id": "action.falle",
+   "deck": "action",
+   "kind": "reaction",
+   "name": "Falle",
+   "count": 3,
+   "count_by_round": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "reaction",
+   "target": "gangster",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "prevent_attack",
+    "kill_attacker_on_stronger": true
+   },
+   "text": "When an opponent attacks you, prevent the attack; with the stronger result, also kill the attacking Gangster."
+  },
+  {
+   "id": "action.pferderennen",
+   "deck": "action",
+   "kind": "special",
+   "name": "Pferderennen",
+   "count": 1,
+   "count_by_round": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "self",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "bet",
+    "max": 20000,
+    "payout_multiplier": 2
+   },
+   "text": "Bet up to $20000. On success, double the stake; on failure, lose it."
+  },
+  {
+   "id": "action.drive_by_shooting",
+   "deck": "action",
+   "kind": "attack",
+   "name": "Drive-By-Shooting",
+   "count": 2,
+   "count_by_round": [
+    0,
+    0,
+    0,
+    2
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "gangster",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "kill",
+    "target_kind": "gangster",
+    "retaliation_on_fail": true
+   },
+   "text": "Attempt to kill an opponent's Gangster. If no die succeeds, the target may retaliate and attempt to kill the attacking Gangster."
+  },
+  {
+   "id": "action.autobombe",
+   "deck": "action",
+   "kind": "attack",
+   "name": "Autobombe",
+   "count": 2,
+   "count_by_round": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "gangster",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "kill_or_deactivate",
+    "target_kind": "gangster"
+   },
+   "text": "Kill or deactivate an opponent's Gangster."
+  },
+  {
+   "id": "job.r1_01_insiderhandel",
+   "deck": "job",
+   "kind": "money",
+   "name": "Insiderhandel",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Baufirma",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 5000,
+     "min_die": 2
+    },
+    {
+     "reward": 7000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_02_kredit",
+   "deck": "job",
+   "kind": "money",
+   "name": "Kredit",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [],
+   "levels": [
+    {
+     "reward": 2000,
+     "min_die": 3
+    },
+    {
+     "reward": 3000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_03_zigarett",
+   "deck": "job",
+   "kind": "money",
+   "name": "Zigarett",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Polizist",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 4000,
+     "min_die": 3
+    },
+    {
+     "reward": 6000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_04_drogen",
+   "deck": "job",
+   "kind": "money",
+   "name": "Drogen",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Drogendealer",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 6000,
+     "min_die": 4
+    },
+    {
+     "reward": 9000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_05_tank",
+   "deck": "job",
+   "kind": "money",
+   "name": "Tank",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [],
+   "levels": [
+    {
+     "reward": 1000,
+     "min_die": 2
+    },
+    {
+     "reward": 2000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_06_massen",
+   "deck": "job",
+   "kind": "money",
+   "name": "Massen",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Anwalt",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 3000,
+     "min_die": 2
+    },
+    {
+     "reward": 4000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_07_stras",
+   "deck": "job",
+   "kind": "money",
+   "name": "Stras",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Zuhälter",
+     "qty": 1
+    },
+    {
+     "card": "Politiker",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 7000,
+     "min_die": 3
+    },
+    {
+     "reward": 9000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_08_begel",
+   "deck": "job",
+   "kind": "money",
+   "name": "Begel",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Zuhälter",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 4000,
+     "min_die": 2
+    },
+    {
+     "reward": 5000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_09_waffen",
+   "deck": "job",
+   "kind": "money",
+   "name": "Waffen",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Abfallfirma",
+     "qty": 1
+    },
+    {
+     "card": "Politiker",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 4000,
+     "min_die": 3
+    },
+    {
+     "reward": 6000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_10_auto",
+   "deck": "job",
+   "kind": "money",
+   "name": "Auto",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Werkstatt",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 7000,
+     "min_die": 3
+    },
+    {
+     "reward": 9000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_11_preis",
+   "deck": "job",
+   "kind": "money",
+   "name": "Preis",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Abfallfirma",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 5000,
+     "min_die": 2
+    },
+    {
+     "reward": 7000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_12_konkur",
+   "deck": "job",
+   "kind": "money",
+   "name": "Konkur",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Geldverleiher",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 5000,
+     "min_die": 3
+    },
+    {
+     "reward": 7000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r1_13_anhal",
+   "deck": "job",
+   "kind": "money",
+   "name": "Anhal",
+   "count": 1,
+   "count_by_round": null,
+   "round": 1,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Anwalt",
+     "qty": 1
+    },
+    {
+     "card": "Geldverleiher",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 7000,
+     "min_die": 3
+    },
+    {
+     "reward": 9000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r2_14_erpres",
+   "deck": "job",
+   "kind": "money",
+   "name": "Erpres",
+   "count": 1,
+   "count_by_round": null,
+   "round": 2,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Zuhälter",
+     "qty": 1
+    },
+    {
+     "card": "Anwalt",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 7000,
+     "min_die": 3
+    },
+    {
+     "reward": 10000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r2_15_invest",
+   "deck": "job",
+   "kind": "money",
+   "name": "Invest",
+   "count": 1,
+   "count_by_round": null,
+   "round": 2,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Baufirma",
+     "qty": 1
+    },
+    {
+     "card": "Geldverleiher",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 9000,
+     "min_die": 3
+    },
+    {
+     "reward": 12000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r2_16_privat",
+   "deck": "job",
+   "kind": "money",
+   "name": "Privat",
+   "count": 1,
+   "count_by_round": null,
+   "round": 2,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Zuhälter",
+     "qty": 1
+    },
+    {
+     "card": "Geldverleiher",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 8000,
+     "min_die": 3
+    },
+    {
+     "reward": 11000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r2_17_falsch",
+   "deck": "job",
+   "kind": "money",
+   "name": "Falsch",
+   "count": 1,
+   "count_by_round": null,
+   "round": 2,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Nachtclub",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 8000,
+     "min_die": 2
+    },
+    {
+     "reward": 10000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r2_18_offen",
+   "deck": "job",
+   "kind": "money",
+   "name": "Offen",
+   "count": 1,
+   "count_by_round": null,
+   "round": 2,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Abfallfirma",
+     "qty": 1
+    },
+    {
+     "card": "Politiker",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 9000,
+     "min_die": 3
+    },
+    {
+     "reward": 12000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r2_19_auto",
+   "deck": "job",
+   "kind": "money",
+   "name": "Auto",
+   "count": 1,
+   "count_by_round": null,
+   "round": 2,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Werkstatt",
+     "qty": 1
+    },
+    {
+     "card": "Polizist",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 9000,
+     "min_die": 3
+    },
+    {
+     "reward": 12000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r2_20_falsch",
+   "deck": "job",
+   "kind": "money",
+   "name": "Falsch",
+   "count": 1,
+   "count_by_round": null,
+   "round": 2,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Casino",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 9000,
+     "min_die": 2
+    },
+    {
+     "reward": 11000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r2_21_drogen",
+   "deck": "job",
+   "kind": "money",
+   "name": "Drogen",
+   "count": 1,
+   "count_by_round": null,
+   "round": 2,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Drogendealer",
+     "qty": 2
+    }
+   ],
+   "levels": [
+    {
+     "reward": 9000,
+     "min_die": 4
+    },
+    {
+     "reward": 14000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r3_22_kartell",
+   "deck": "job",
+   "kind": "money",
+   "name": "Kartell",
+   "count": 1,
+   "count_by_round": null,
+   "round": 3,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "monopoly",
+     "qty": 2
+    }
+   ],
+   "levels": [
+    {
+     "reward": 25000,
+     "min_die": 3
+    },
+    {
+     "reward": 30000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r3_23_party",
+   "deck": "job",
+   "kind": "money",
+   "name": "Party",
+   "count": 1,
+   "count_by_round": null,
+   "round": 3,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Geldverleiher",
+     "qty": 1
+    },
+    {
+     "card": "Drogendealer",
+     "qty": 1
+    },
+    {
+     "card": "Zuhälter",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 11000,
+     "min_die": 3
+    },
+    {
+     "reward": 15000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r3_24_kansas",
+   "deck": "job",
+   "kind": "money",
+   "name": "Kansas",
+   "count": 1,
+   "count_by_round": null,
+   "round": 3,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Casino",
+     "qty": 1
+    },
+    {
+     "card": "Zuhälter",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 13000,
+     "min_die": 3
+    },
+    {
+     "reward": 17000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r3_25_walh",
+   "deck": "job",
+   "kind": "money",
+   "name": "Walh",
+   "count": 1,
+   "count_by_round": null,
+   "round": 3,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Politiker",
+     "qty": 1
+    },
+    {
+     "card": "Zuhälter",
+     "qty": 1
+    },
+    {
+     "card": "Nachtclub",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 13000,
+     "min_die": 2
+    },
+    {
+     "reward": 16000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r3_26_sub",
+   "deck": "job",
+   "kind": "money",
+   "name": "Sub",
+   "count": 1,
+   "count_by_round": null,
+   "round": 3,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Baufirma",
+     "qty": 1
+    },
+    {
+     "card": "Politiker",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 10000,
+     "min_die": 4
+    },
+    {
+     "reward": 15000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r3_27_drogen",
+   "deck": "job",
+   "kind": "money",
+   "name": "Drogen",
+   "count": 1,
+   "count_by_round": null,
+   "round": 3,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Drogendealer",
+     "qty": 2
+    },
+    {
+     "card": "Anwalt",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 10000,
+     "min_die": 3
+    },
+    {
+     "reward": 14000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r3_28_drogenlabor",
+   "deck": "job",
+   "kind": "money",
+   "name": "Drogenlabor",
+   "count": 1,
+   "count_by_round": null,
+   "round": 3,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Werkstatt",
+     "qty": 1
+    },
+    {
+     "card": "Drogendealer",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 10000,
+     "min_die": 3
+    },
+    {
+     "reward": 14000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r3_29_kredit",
+   "deck": "job",
+   "kind": "money",
+   "name": "Kredit",
+   "count": 1,
+   "count_by_round": null,
+   "round": 3,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Geldverleiher",
+     "qty": 1
+    },
+    {
+     "card": "Polizist",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 7000,
+     "min_die": 3
+    },
+    {
+     "reward": 11000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r3_30_sonder",
+   "deck": "job",
+   "kind": "money",
+   "name": "Sonder",
+   "count": 1,
+   "count_by_round": null,
+   "round": 3,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Abfallfirma",
+     "qty": 1
+    },
+    {
+     "card": "Polizist",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 9000,
+     "min_die": 3
+    },
+    {
+     "reward": 13000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_31_versch",
+   "deck": "job",
+   "kind": "money",
+   "name": "Versch",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Anwalt",
+     "qty": 1
+    },
+    {
+     "card": "Politiker",
+     "qty": 1
+    },
+    {
+     "card": "Polizist",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 10000,
+     "min_die": 3
+    },
+    {
+     "reward": 12000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_32_versich",
+   "deck": "job",
+   "kind": "money",
+   "name": "Versich",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Werkstatt",
+     "qty": 1
+    },
+    {
+     "card": "Polizist",
+     "qty": 1
+    },
+    {
+     "card": "Anwalt",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 13000,
+     "min_die": 4
+    },
+    {
+     "reward": 21000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_33_senator",
+   "deck": "job",
+   "kind": "money",
+   "name": "Senator",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Politiker",
+     "qty": 1
+    },
+    {
+     "card": "Nachtclub",
+     "qty": 1
+    },
+    {
+     "card": "Zuhälter",
+     "qty": 1
+    },
+    {
+     "card": "Drogendealer",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 18000,
+     "min_die": 3
+    },
+    {
+     "reward": 24000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_34_immob",
+   "deck": "job",
+   "kind": "money",
+   "name": "Immob",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Baufirma",
+     "qty": 1
+    },
+    {
+     "card": "Politiker",
+     "qty": 1
+    },
+    {
+     "card": "Anwalt",
+     "qty": 1
+    },
+    {
+     "card": "Geldverleiher",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 16000,
+     "min_die": 4
+    },
+    {
+     "reward": 24000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_35_wett",
+   "deck": "job",
+   "kind": "money",
+   "name": "Wett",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Casino",
+     "qty": 1
+    },
+    {
+     "card": "Polizist",
+     "qty": 1
+    },
+    {
+     "card": "Anwalt",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 16000,
+     "min_die": 4
+    },
+    {
+     "reward": 24000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_36_drog",
+   "deck": "job",
+   "kind": "money",
+   "name": "Drog",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Drogendealer",
+     "qty": 3
+    },
+    {
+     "card": "Nachtclub",
+     "qty": 1
+    },
+    {
+     "card": "Polizist",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 22000,
+     "min_die": 4
+    },
+    {
+     "reward": 30000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_37_auto",
+   "deck": "job",
+   "kind": "money",
+   "name": "Auto",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Werkstatt",
+     "qty": 1
+    },
+    {
+     "card": "Abfallfirma",
+     "qty": 1
+    },
+    {
+     "card": "Politiker",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 15000,
+     "min_die": 3
+    },
+    {
+     "reward": 21000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_38_film",
+   "deck": "job",
+   "kind": "money",
+   "name": "Film",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Anwalt",
+     "qty": 1
+    },
+    {
+     "card": "Drogendealer",
+     "qty": 1
+    },
+    {
+     "card": "Zuhälter",
+     "qty": 2
+    }
+   ],
+   "levels": [
+    {
+     "reward": 14000,
+     "min_die": 3
+    },
+    {
+     "reward": 20000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_39_gift",
+   "deck": "job",
+   "kind": "money",
+   "name": "Gift",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Abfallfirma",
+     "qty": 1
+    },
+    {
+     "card": "Baufirma",
+     "qty": 1
+    },
+    {
+     "card": "Politiker",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 15000,
+     "min_die": 3
+    },
+    {
+     "reward": 21000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_40_shuld",
+   "deck": "job",
+   "kind": "money",
+   "name": "Shuld",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Geldverleiher",
+     "qty": 1
+    },
+    {
+     "card": "Casino",
+     "qty": 1
+    }
+   ],
+   "levels": [
+    {
+     "reward": 14000,
+     "min_die": 3
+    },
+    {
+     "reward": 20000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "job.r4_41_box",
+   "deck": "job",
+   "kind": "money",
+   "name": "Box",
+   "count": 1,
+   "count_by_round": null,
+   "round": 4,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Zuhälter",
+     "qty": 1
+    },
+    {
+     "card": "Geldverleiher",
+     "qty": 3
+    }
+   ],
+   "levels": [
+    {
+     "reward": 15000,
+     "min_die": 3
+    },
+    {
+     "reward": 20000,
+     "min_die": null
+    }
+   ],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "influence.informant",
+   "deck": "influence",
+   "kind": "influence",
+   "name": "Informant",
+   "count": 4,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "turn",
+   "target": "player",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "view_planned",
+    "count": 1,
+    "alt": "replace_market"
+   },
+   "text": "View one opponent's planned Action card, or during your own turn replace all four Business market cards."
+  },
+  {
+   "id": "influence.spion",
+   "deck": "influence",
+   "kind": "influence",
+   "name": "Spion",
+   "count": 8,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "turn",
+   "target": "player",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "view_planned",
+    "count": 2
+   },
+   "text": "View two planned Action cards belonging to opponents."
+  },
+  {
+   "id": "influence.notarzt",
+   "deck": "influence",
+   "kind": "influence",
+   "name": "Notarzt",
+   "count": 2,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "reaction",
+   "target": "gangster",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "downgrade_kill"
+   },
+   "text": "Turn a killing into deactivation, or prevent a deactivation."
+  },
+  {
+   "id": "influence.handlanger",
+   "deck": "influence",
+   "kind": "influence",
+   "name": "Handlanger",
+   "count": 5,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "gangster",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "modify_difficulty",
+    "amount": -1
+   },
+   "text": "Reduce the difficulty of a Gangster's planned Action by 1."
+  },
+  {
+   "id": "influence.saboteur",
+   "deck": "influence",
+   "kind": "influence",
+   "name": "Saboteur",
+   "count": 2,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "gangster",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "modify_difficulty",
+    "amount": 1
+   },
+   "text": "Increase the difficulty of an opponent Gangster's planned Action by 1."
+  },
+  {
+   "id": "influence.maschinenpistole",
+   "deck": "influence",
+   "kind": "influence",
+   "name": "Maschinenpistole",
+   "count": 4,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "gangster",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "modify_dice",
+    "amount": 1,
+    "duration": "round"
+   },
+   "text": "Give a Gangster one additional die for the round."
+  },
+  {
+   "id": "influence.ablenkung",
+   "deck": "influence",
+   "kind": "influence",
+   "name": "Ablenkung",
+   "count": 3,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "planned",
+   "target": "gangster",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "modify_dice",
+    "amount": -1,
+    "duration": "round"
+   },
+   "text": "Give an opponent's Gangster one fewer die for the round."
+  },
+  {
+   "id": "influence.intrigant",
+   "deck": "influence",
+   "kind": "influence",
+   "name": "Intrigant",
+   "count": 5,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "reaction",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "extra_action",
+    "alt": "skip_turn"
+   },
+   "text": "Take an immediate out-of-turn action, or skip your own turn."
+  },
+  {
+   "id": "business.anwalt",
+   "deck": "business",
+   "kind": "special_businessman",
+   "name": "Anwalt",
+   "count": 3,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 2000,
+   "income": 1000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "view_planned",
+    "count": 2,
+    "per_round": 1
+   },
+   "text": "Once per round, view two planned opponent Actions."
+  },
+  {
+   "id": "business.politiker",
+   "deck": "business",
+   "kind": "special_businessman",
+   "name": "Politiker",
+   "count": 3,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 2000,
+   "income": 1000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "extra_draw",
+    "deck": "influence",
+    "count": 1
+   },
+   "text": "Draw one additional Influence card."
+  },
+  {
+   "id": "business.polizist",
+   "deck": "business",
+   "kind": "special_businessman",
+   "name": "Polizist",
+   "count": 3,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 2000,
+   "income": 1000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": {
+    "type": "reroll_die",
+    "context": "job",
+    "per_round": 1
+   },
+   "text": "Once per round, reroll one die on a Job."
+  },
+  {
+   "id": "business.abfallfirma",
+   "deck": "business",
+   "kind": "company",
+   "name": "Abfallfirma",
+   "count": null,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 8000,
+   "income": 4000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "business.baufirma",
+   "deck": "business",
+   "kind": "company",
+   "name": "Baufirma",
+   "count": null,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 8000,
+   "income": 4000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "business.werkstatt",
+   "deck": "business",
+   "kind": "company",
+   "name": "Werkstatt",
+   "count": null,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 8000,
+   "income": 4000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "business.nachtclub",
+   "deck": "business",
+   "kind": "company",
+   "name": "Nachtclub",
+   "count": null,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 8000,
+   "income": 4000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "business.casino",
+   "deck": "business",
+   "kind": "company",
+   "name": "Casino",
+   "count": null,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 8000,
+   "income": 4000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "business.geldverleiher",
+   "deck": "business",
+   "kind": "businessman",
+   "name": "Geldverleiher",
+   "count": null,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 4000,
+   "income": 2000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "business.drogendealer",
+   "deck": "business",
+   "kind": "businessman",
+   "name": "Drogendealer",
+   "count": null,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 4000,
+   "income": 2000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "business.zuh_lter",
+   "deck": "business",
+   "kind": "businessman",
+   "name": "Zuhälter",
+   "count": null,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": 4000,
+   "income": 2000,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "gangster.blundetto",
+   "deck": "gangster",
+   "kind": "gangster",
+   "name": "Blundetto gangster",
+   "count": 6,
+   "count_by_round": null,
+   "round": null,
+   "family": "Blundetto",
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "gangster.dimaggio",
+   "deck": "gangster",
+   "kind": "gangster",
+   "name": "DiMaggio gangster",
+   "count": 6,
+   "count_by_round": null,
+   "round": null,
+   "family": "DiMaggio",
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "gangster.calmuti",
+   "deck": "gangster",
+   "kind": "gangster",
+   "name": "Calmuti gangster",
+   "count": 6,
+   "count_by_round": null,
+   "round": null,
+   "family": "Calmuti",
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "gangster.laserva",
+   "deck": "gangster",
+   "kind": "gangster",
+   "name": "LaServa gangster",
+   "count": 6,
+   "count_by_round": null,
+   "round": null,
+   "family": "LaServa",
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "gangster.caruso",
+   "deck": "gangster",
+   "kind": "gangster",
+   "name": "Caruso gangster",
+   "count": 6,
+   "count_by_round": null,
+   "round": null,
+   "family": "Caruso",
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "boss.silvio_blundetto",
+   "deck": "boss",
+   "kind": "boss",
+   "name": "Silvio Blundetto",
+   "count": 1,
+   "count_by_round": null,
+   "round": null,
+   "family": "Blundetto",
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "boss.frank_dimaggio",
+   "deck": "boss",
+   "kind": "boss",
+   "name": "Frank DiMaggio",
+   "count": 1,
+   "count_by_round": null,
+   "round": null,
+   "family": "DiMaggio",
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "boss.carlo_calmuti",
+   "deck": "boss",
+   "kind": "boss",
+   "name": "Carlo Calmuti",
+   "count": 1,
+   "count_by_round": null,
+   "round": null,
+   "family": "Calmuti",
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "boss.maria_laserva",
+   "deck": "boss",
+   "kind": "boss",
+   "name": "Maria LaServa",
+   "count": 1,
+   "count_by_round": null,
+   "round": null,
+   "family": "LaServa",
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "boss.john_caruso",
+   "deck": "boss",
+   "kind": "boss",
+   "name": "John Caruso",
+   "count": 1,
+   "count_by_round": null,
+   "round": null,
+   "family": "Caruso",
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [],
+   "levels": [],
+   "effect": null,
+   "text": null
+  },
+  {
+   "id": "monopoly.prostitution",
+   "deck": "monopoly",
+   "kind": "monopoly",
+   "name": "Prostitution",
+   "count": 1,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Zuhälter",
+     "qty": 1
+    }
+   ],
+   "levels": [],
+   "effect": {
+    "type": "income_bonus",
+    "amount": 5000
+   },
+   "text": null
+  },
+  {
+   "id": "monopoly.drug_trade",
+   "deck": "monopoly",
+   "kind": "monopoly",
+   "name": "Drug Trade",
+   "count": 1,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Drogendealer",
+     "qty": 1
+    }
+   ],
+   "levels": [],
+   "effect": {
+    "type": "income_bonus",
+    "amount": 5000
+   },
+   "text": null
+  },
+  {
+   "id": "monopoly.money_lending",
+   "deck": "monopoly",
+   "kind": "monopoly",
+   "name": "Money Lending",
+   "count": 1,
+   "count_by_round": null,
+   "round": null,
+   "family": null,
+   "strength": null,
+   "price": null,
+   "income": null,
+   "timing": "passive",
+   "target": "none",
+   "requires": [
+    {
+     "card": "Geldverleiher",
+     "qty": 1
+    }
+   ],
+   "levels": [],
+   "effect": {
+    "type": "income_bonus",
+    "amount": 5000
+   },
+   "text": null
+  }
+ ]
+}
